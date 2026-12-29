@@ -1,0 +1,153 @@
+:root {
+  --bg:#f4f6f6; --paper:white; --ink:#172d30; --muted:#53696e; --edge:#dce5e4;
+  --accent:#016b58; --soft:#def6ec; --warn:#854106; --sand:#fff0d9;
+  font: 15px/1.5 "Segoe UI",system-ui,sans-serif;
+  background:var(--bg); color:var(--ink); font-variant-numeric:tabular-nums;
+}
+[data-theme=dark] {
+  color-scheme:dark;
+  --bg:#0e1c20; --paper:#182b30; --ink:#f4fafa; --muted:#b3c7cb; --edge:#354a50;
+  --accent:#8de6cb; --soft:#174639; --warn:#ffce89; --sand:#4c3724;
+}
+* {box-sizing:border-box}
+body,h1,h2 {margin:0}
+h1,h2,.brand,.metrics strong {letter-spacing:-.035em;line-height:1.2}
+h1 {font-size:2rem}
+h2 {font-size:1.24rem}
+p,small {color:var(--muted)}
+p {margin:7px 0 20px}
+small {display:block;font-size:.86rem;font-weight:400}
+a,summary {color:var(--accent);font-weight:600;text-decoration:none;cursor:pointer}
+a:hover,summary:hover {text-decoration:underline}
+a,button,input,select,summary {touch-action:manipulation}
+:focus-visible {outline:3px solid #388de7;outline-offset:3px}
+.skip {position:fixed;top:-80px;background:var(--paper);padding:10px;z-index:5}
+.skip:focus {top:4px}
+button,.button,input,select {
+  border:1px solid var(--edge);border-radius:10px;background:var(--paper);color:inherit;
+  font:inherit;padding:9px 14px;min-height:44px;min-width:0;
+}
+button,.button,.brand,nav a,.account,.line,.row,header,.metrics span,.quick span {
+  display:flex;align-items:center;gap:10px;
+}
+button,.button {font-weight:600;justify-content:center;cursor:pointer}
+button:hover,.button:hover {background:var(--bg);text-decoration:none;border-color:var(--accent)}
+.primary {background:#076b56;color:white;border:none}
+.primary:hover {background:#065343}
+button:disabled {opacity:.65;cursor:default}
+.plain {border:none;background:transparent;width:44px;padding:0}
+.wide {margin-top:19px;color:var(--accent)}
+aside,#drawer {background:#102f31;color:#f2fffa}
+aside {width:228px;display:flex;flex-direction:column;padding:28px 16px 20px}
+body>aside {position:fixed;inset:0 auto 0 0;overflow:auto}
+.brand {font-size:1.65rem;font-weight:700;margin:0 10px 12px}
+aside small {color:#b4cbc9}
+nav small {margin:26px 14px 10px;font-weight:600;text-transform:uppercase;letter-spacing:.14em;font-size:.73rem}
+nav a,.account {color:inherit;border-radius:10px;padding:12px 14px;gap:14px;font-weight:500;margin-bottom:3px}
+nav a:hover,.account:hover {background:#234446;text-decoration:none}
+nav a[aria-current] {background:#b4efd8;color:#103b33;font-weight:650}
+nav {margin-bottom:24px}
+.account {margin-top:auto;padding:12px 6px}
+.account b {border-radius:50%;background:#285456;padding:10px;font-size:.85rem}
+#workspace {margin-left:228px}
+header {background:var(--paper);border-bottom:1px solid var(--edge);padding:12px 3.5%}
+header .pill {margin-right:auto}
+header a {font-size:.9rem;margin-right:10px}
+.mobile {display:none}
+main {max-width:1440px;padding:32px 3.5%;margin:auto}
+.line,.row {justify-content:space-between;flex-wrap:wrap}
+.heading {margin-bottom:24px}
+.card,dialog {
+  padding:24px;background:var(--paper);border:1px solid var(--edge);border-radius:17px;
+  box-shadow:0 3px 7px #193b3905;color:inherit;min-width:0;overflow-wrap:anywhere;
+}
+.metrics,.columns,.filters,.fields,.product {display:grid;gap:18px}
+.metrics {grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:20px}
+.metrics .card {padding:20px}
+.metrics .card:first-child,.clock {background:#114b43;color:white;border-color:transparent}
+.metrics .card:first-child small,.clock small {color:#d1ebe3}
+.metrics span {font-weight:600;font-size:.95rem}
+.metrics svg,.quick svg {color:var(--accent)}
+.metrics .card:first-child svg {color:#adf2da}
+.metrics strong {display:block;margin:16px 0 4px;font-size:clamp(1.4rem,2.05vw,2rem)}
+.columns {grid-template-columns:1.55fr 1fr}
+.quick {margin-top:20px}
+.quick a {padding:9px 0}
+.row,.product {border-top:1px solid var(--edge);padding:15px 0;align-items:center}
+.row small,.product small {margin-top:3px}
+.row div {max-width:65%}
+.pill {display:inline-block;background:var(--soft);color:var(--accent);border-radius:22px;font-size:.82rem;padding:5px 10px;font-weight:650;width:max-content}
+.warning {color:var(--warn);background:var(--sand)}
+.plot {position:relative;height:200px;margin:32px 14px 0 50px}
+.plot svg {width:100%;height:100%;color:var(--accent);position:absolute;inset:0}
+.plot small {position:relative;height:22.727%;border-top:1px dashed var(--edge);top:9.09%;text-indent:-45px;line-height:0}
+.plot b {position:absolute;background:var(--accent);width:10px;height:10px;border-radius:50%;border:2px solid var(--paper);transform:translate(-50%,-50%)}
+.axis {display:flex;justify-content:space-between;margin:10px 0 20px 36px}
+summary {padding:10px 0}
+label {display:grid;gap:7px;min-width:0;font-weight:600}
+input,select {width:100%;font-size:16px;font-weight:400;border-color:var(--muted)}
+.filters {grid-template-columns:1.5fr 1fr 1fr auto;align-items:end;margin-bottom:22px}
+.fields {grid-template-columns:1fr 1fr;margin:25px 0}
+.product {grid-template-columns:minmax(0,2fr) 1fr 1fr auto}
+.product a {padding:10px 0}
+#notice:not(:empty) {background:var(--soft);padding:14px;border-radius:10px;color:var(--accent);margin-bottom:15px}
+#error {color:var(--warn)}
+.clock {text-align:center;display:grid;justify-items:center;align-content:center;gap:10px}
+#time {font-size:clamp(2.5rem,6vw,5rem);letter-spacing:-.04em;line-height:1.25}
+.clock button,.clock .pill {background:#b4efd8;color:#103b33}
+.clock button {margin-top:18px;width:min(100%,300px)}
+.clock button:hover {background:white}
+dialog {width:min(92%,430px)}
+dialog::backdrop {background:#061d2580}
+#drawer {margin:0;padding:12px;max-height:100dvh;height:100dvh;width:260px;border:none;border-radius:0}
+#close {background:#234446;border-color:#70938c;width:100%}
+.welcome {
+  min-height:100dvh;display:grid;place-items:center;max-width:none;
+  background:radial-gradient(ellipse at 90% 15%,#397e6a,transparent 50%),repeating-radial-gradient(ellipse at 0 110%,#ffffff0d 0 1px,transparent 2px 36px),#103334;
+}
+.welcome .card {width:min(100%,440px);padding:clamp(26px,5vw,48px)}
+.welcome .brand {margin:0 0 40px}
+.welcome h1 {font-size:2.7rem;margin:16px 0}
+.welcome button {width:100%;margin:28px 0 14px}
+.welcome p:last-child {margin:0;font-size:.9rem}
+[hidden] {display:none}
+@media(max-width:1150px) {
+  .metrics,.filters {grid-template-columns:1fr 1fr}
+  .columns {grid-template-columns:1fr}
+}
+@media(max-width:900px) {
+  body>aside {display:none}
+  #workspace {margin:0}
+  .mobile {display:flex}
+}
+@media(max-width:620px) {
+  main {padding:20px 14px}
+  .desktop {display:none}
+  header {gap:1px;padding:8px 4px;font-size:.9rem}
+  header .pill {margin-left:6px;font-size:.75rem;padding:4px 7px}
+  h1 {font-size:1.5rem}
+  h2 {font-size:1.1rem}
+  .heading {margin-bottom:16px}
+  .heading .button {font-size:.88rem;padding:9px;gap:5px}
+  .card {padding:17px}
+  .metrics,.columns,.filters,.product {gap:10px}
+  .metrics {margin-bottom:12px}
+  .metrics .card {padding:14px 10px}
+  .metrics span {font-size:.83rem;gap:5px}
+  .metrics svg {width:16px}
+  .metrics strong {font-size:clamp(1rem,4.7vw,1.4rem)}
+  .metrics small {font-size:.75rem}
+  .plot {height:150px}
+  .axis small,.plot small {font-size:.74rem}
+  .fields,.filters {grid-template-columns:100%}
+  .product {grid-template-columns:1fr auto}
+  .product a {justify-self:end}
+  .quick {margin-top:12px}
+  .row {gap:5px}
+  .row div {max-width:60%}
+  .quick span {font-size:.9rem}
+}
+@media(max-width:350px) {
+  header strong,.metrics svg {display:none}
+  .metrics .card {padding:12px 8px}
+}
