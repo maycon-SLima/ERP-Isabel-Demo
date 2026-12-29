@@ -1,0 +1,85 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+---
+
+<MainLayout title="Logística - Novo Pedido" currentPage="logistica">
+    <div class="cadastro-content">
+        <div class="form-page-header">
+            <h2>Cadastrar Pedido / Cotação</h2>
+            <p>Preencha os dados da nota, cliente e realize a cotação.</p>
+        </div>
+
+        <div class="form-page-container">
+            <form id="form-logistica" class="page-form">
+                <h3 style="color:#fff; margin-bottom: 10px;">Fase 2.1: Dados do Pedido</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Nota Fiscal (NF) *</label>
+                        <input type="text" id="pedido-nf" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">CPF / CNPJ *</label>
+                        <input type="text" id="pedido-doc" class="form-input" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Nome do Cliente *</label>
+                        <input type="text" id="pedido-cliente" class="form-input" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Endereço Completo *</label>
+                        <input type="text" id="pedido-endereco" class="form-input" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Peso (kg) *</label>
+                        <input type="text" id="pedido-peso" class="form-input" placeholder="Ex: 0,00" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Medidas (CxLxA) *</label>
+                        <input type="text" id="pedido-medidas" class="form-input" placeholder="Ex: 20x20x20" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Qtd. Volumes *</label>
+                        <input type="number" id="pedido-volumes" class="form-input" required>
+                    </div>
+                </div>
+
+                <hr style="border:1px solid #333; margin: 20px 0;">
+                <h3 style="color:#fff; margin-bottom: 10px;">Fase 2.2: Cotação de Entrega</h3>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Meio de Despache *</label>
+                        <select id="cotacao-meio" class="form-input" required>
+                            <option value="">Selecione...</option>
+                            <option value="Correios (PAC)">Correios (PAC)</option>
+                            <option value="Correios (Sedex)">Correios (Sedex)</option>
+                            <option value="Jadlog">Jadlog</option>
+                            <option value="AzulExpress">AzulExpress</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Custo do Frete (R$) *</label>
+                        <input type="text" id="cotacao-custo" class="form-input" placeholder="Ex: 150,00" required>
+                    </div>
+                </div>
+                <p style="color:#bdbdbd; font-size:0.85rem;">Nota: Ao salvar, o pedido ficará aguardando pagamento do frete pelo setor Financeiro.</p>
+
+                <div class="form-page-footer">
+                    <a href="/logistica" class="btn-form-action btn-secondary">Cancelar</a>
+                    <button type="submit" class="btn-form-action btn-primary">Salvar e Cotar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</MainLayout>
+
+<script type="module" src="/js/logisticaCadastroUI.js"></script>

@@ -1,0 +1,76 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+---
+
+<MainLayout title="Vendas" currentPage="vendas">
+	<!-- vendas content -->
+	<section class="estoque-content">
+		<div class="estoque-header">
+			<div class="estoque-title">
+				<h2>Gestão de Vendas</h2>
+				<p>Registre e acompanhe suas vendas em tempo real.</p>
+			</div>
+			<div class="estoque-actions">
+				<a href="/vendas-cadastro" class="btn-estoque-action"><i class="fas fa-plus"></i> Nova Venda</a>
+			</div>
+		</div>
+
+		<div class="estoque-filters">
+			<div class="search-box">
+				<i class="fas fa-search"></i>
+				<input type="text" id="search-input" placeholder="Buscar venda pelo cliente...">
+			</div>
+			<button class="btn-filter"><i class="fas fa-filter"></i> Filtrar</button>
+		</div>
+
+		<div class="estoque-table-container">
+			<table class="estoque-table">
+				<thead>
+					<tr>
+						<th>Data</th>
+						<th>Cliente</th>
+						<th>Itens</th>
+						<th>Valor Total</th>
+						<th>Status</th>
+						<th>Ações</th>
+					</tr>
+				</thead>
+				<tbody id="vendas-table-body">
+					<tr><td colspan="6" style="text-align:center;">Carregando vendas...</td></tr>
+				</tbody>
+			</table>
+		</div>
+	</section>
+
+	<div id="custom-modal-overlay" class="modal-overlay">
+		<div class="modal-container">
+			<div class="modal-header">
+				<h3 id="modal-title"></h3>
+			</div>
+			<div class="modal-body">
+				<p id="modal-message"></p>
+			</div>
+			<div class="modal-footer">
+				<button id="modal-cancel-btn" class="btn-modal btn-modal-secondary">Cancelar</button>
+				<button id="modal-confirm-btn" class="btn-modal btn-modal-primary">Confirmar</button>
+			</div>
+		</div>
+	</div>
+
+	<!-- Modal Detalhes -->
+	<div id="modal-detalhes" class="modal-overlay">
+		<div class="modal-container" style="max-width: 600px;">
+			<div class="modal-header">
+				<h3>Detalhes da Venda</h3>
+			</div>
+			<div class="modal-body" id="detalhes-body" style="line-height: 1.6;">
+				<!-- Content will be injected by JS -->
+			</div>
+			<div class="modal-footer">
+				<button id="btn-fechar-detalhes" class="btn-modal btn-modal-secondary">Fechar</button>
+			</div>
+		</div>
+	</div>
+
+	<script type="module" src="/js/vendas.js"></script>
+</MainLayout>

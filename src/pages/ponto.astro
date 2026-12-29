@@ -1,0 +1,73 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+---
+
+<MainLayout title="Marcação de Ponto" currentPage="ponto">
+	<!-- ponto content -->
+	<section class="ponto-content">
+		<div class="ponto-header">
+			<div class="ponto-title">
+				<h2>Registro de Ponto</h2>
+				<p>Acompanhe suas horas trabalhadas e faça suas marcações.</p>
+			</div>
+			<div class="ponto-actions">
+				<button class="btn-ponto-report" id="btn-export-report">Exportar Relatório</button>
+			</div>
+		</div>
+
+		<div class="ponto-main">
+			<div class="ponto-clock-card">
+				<h3>Relógio de Ponto</h3>
+				<div id="current-time" class="clock-time">--:--:--</div>
+				<div id="current-date" class="clock-date">-- de ----- de ----</div>
+				<button id="clock-in-out-btn" class="btn-ponto-action">Bater Ponto</button>
+				<p id="ponto-status" class="ponto-status-message">Você ainda não bateu o ponto hoje.</p>
+			</div>
+
+			<div class="ponto-summary-card">
+				<h3>Resumo do Dia</h3>
+				<div class="summary-item">
+					<span>Entrada:</span>
+					<span id="summary-entry">--:--</span>
+				</div>
+				<div class="summary-item">
+					<span>Saída Almoço:</span>
+					<span id="summary-lunch-start">--:--</span>
+				</div>
+				<div class="summary-item">
+					<span>Volta Almoço:</span>
+					<span id="summary-lunch-end">--:--</span>
+				</div>
+				<div class="summary-item">
+					<span>Saída:</span>
+					<span id="summary-exit">--:--</span>
+				</div>
+				<hr>
+				<div class="summary-total">
+					<span>Horas Trabalhadas Hoje:</span>
+					<span id="summary-total-hours">0h 00m</span>
+				</div>
+			</div>
+		</div>
+
+		<div class="ponto-history-card">
+			<h3>Histórico de Marcações do Dia</h3>
+			<table class="history-table">
+				<thead>
+					<tr>
+						<th>Tipo</th>
+						<th>Horário</th>
+						<th>Fonte</th>
+					</tr>
+				</thead>
+				<tbody id="history-table-body">
+					<tr>
+						<td colspan="3" style="text-align: center;">Nenhuma marcação encontrada para hoje.</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</section>
+
+	<script type="module" src="/js/ponto.js"></script>
+</MainLayout>

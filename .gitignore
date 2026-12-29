@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+dist/
+
+# Build outputs
+.astro/
+
+# Environment variables (não commitar .env, apenas .env.example)
+.env
+.env.local
+.env.production.local
+.env.development.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Firebase
+.firebase/
+.firebaserc
+
+# Logs
+*.log
+npm-debug.log*
+
+.env.*
+*.lnk
+*.pem
+*.p12
+*.key
+*serviceAccount*.json
+*firebase-adminsdk*.json

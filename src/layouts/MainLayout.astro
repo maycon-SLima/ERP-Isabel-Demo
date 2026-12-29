@@ -1,0 +1,103 @@
+---
+// Layout principal que contém sidebar, topbar e estrutura comum
+interface Props {
+  title: string;
+  currentPage?: string;
+}
+
+const { title, currentPage = 'dashboard' } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>{title}</title>
+	<link rel="stylesheet" href="/css/theme.css">
+	<link rel="stylesheet" href="/css/styles.css">
+	<link rel="stylesheet" href="/css/theme-colors.css">
+	<link rel="stylesheet" href="/css/theme-overrides.css">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,700&display=swap">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+	<script is:inline src="/js/theme-toggle.js"></script>
+	{currentPage === 'dashboard' && <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>}
+</head>
+<body>
+<div class="dashboard-container">
+	<!-- sidebar -->
+	<aside class="sidebar sidebar-collapsed" id="sidebar">
+		<script>
+			if (localStorage.getItem('sidebarState') === 'open') {
+				document.getElementById('sidebar').classList.remove('sidebar-collapsed');
+			}
+		</script>
+		<div class="sidebar-logo">
+			<button id="sidebarToggle" class="sidebar-toggle-btn"><i class="fas fa-angles-right"></i></button>
+			<span class="sidebar-store-name">Loja Demo</span>
+		</div>
+		<nav class="sidebar-nav">
+			<ul>
+				<li><a href="/dashboard" class={currentPage === 'dashboard' ? 'active' : ''}><i class="fas fa-home"></i><span class="nav-text">Início</span></a></li>
+				<li><a href="/ponto" class={currentPage === 'ponto' ? 'active' : ''}><i class="fas fa-clock"></i><span class="nav-text">Marcação de Ponto</span></a></li>
+				<li><a href="/rh" class={currentPage === 'rh' ? 'active' : ''}><i class="fas fa-users"></i><span class="nav-text">Recursos Humanos</span></a></li>
+                <li><a href="/logistica" class={currentPage === 'logistica' ? 'active' : ''}><i class="fas fa-truck"></i><span class="nav-text">Logística</span></a></li>
+                <li><a href="/estoque" class={currentPage === 'estoque' ? 'active' : ''}><i class="fas fa-box"></i><span class="nav-text">Estoque</span></a></li>
+                <li><a href="/fornecedores" class={currentPage === 'fornecedores' ? 'active' : ''}><i class="fas fa-handshake"></i><span class="nav-text">Fornecedores</span></a></li>
+                <li><a href="/vendas" class={currentPage === 'vendas' ? 'active' : ''}><i class="fas fa-cart-shopping"></i><span class="nav-text">Vendas</span></a></li>
+				<li><a href="/financeiro" class={currentPage.startsWith('financeiro') ? 'active' : ''}><i class="fas fa-file-invoice-dollar"></i><span class="nav-text">Financeiro</span></a></li>
+				<li><a href="/configuracoes" class={currentPage === 'configuracoes' ? 'active' : ''}><i class="fas fa-cog"></i><span class="nav-text">Configurações</span></a></li>
+			</ul>
+		</nav>
+	</aside>
+
+	<!-- main content -->
+	<main class="main-content">
+		<!-- topbar -->
+		<header class="topbar">
+			<div style="display: flex; align-items: center; gap: 16px;">
+				<div class="breadcrumb" id="breadcrumb">Carregando...</div>
+			</div>
+			<div class="topbar-actions">
+				<button id="themeToggleBtn" class="theme-toggle-btn" onclick="window.toggleTheme()" title="Alternar tema">
+					<i class="fas fa-moon"></i>
+				</button>
+				<div class="user-info" id="userInfoToggle">
+					<span class="user-avatar">...</span>
+					<div class="user-details">
+						<span class="user-name" id="userName">Carregando...</span>
+						<span class="user-email" id="userEmail">carregando...</span>
+					</div>
+					<i class="fas fa-chevron-down"></i>
+					<div class="user-dropdown" id="userDropdown">
+						<ul>
+							<li><a href="/perfil"><i class="fas fa-user"></i> Perfil</a></li>
+							<li><a href="#" id="dropdownLogoutBtn" class="logout-link"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</header>
+
+		<!-- page content slot -->
+		<slot />
+
+		<!-- modal de confirmacao generico usado pelo ui js -->
+		<div id="custom-modal-overlay" class="modal-overlay">
+			<div class="modal-container">
+				<div class="modal-header">
+					<h3 id="modal-title"></h3>
+				</div>
+				<div class="modal-body">
+					<p id="modal-message"></p>
+				</div>
+				<div class="modal-footer">
+					<button id="modal-cancel-btn" class="btn-modal btn-modal-secondary">Cancelar</button>
+					<button id="modal-confirm-btn" class="btn-modal btn-modal-primary">Confirmar</button>
+				</div>
+			</div>
+		</div>
+	</main>
+</div>
+</body>
+</html>

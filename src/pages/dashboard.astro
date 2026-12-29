@@ -1,0 +1,90 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+---
+
+<MainLayout title="Dashboard" currentPage="dashboard">
+	<!-- dashboard content -->
+	<section class="dashboard-content">
+		<div class="dashboard-header">
+			<div class="dashboard-title">
+				<span class="user-avatar big">...</span>
+				<div>
+					<h2><span id="greetingTime">Carregando</span>, <span id="userGreeting"></span></h2>
+					<p>Demonstração local com valores fictícios</p>
+				</div>
+			</div>
+			<button class="btn-period">Selecionar período</button>
+		</div>
+
+		<!-- cards -->
+		<div class="dashboard-cards">
+			<div class="card card-balance">
+				<div class="card-label">Saldo Total da Sua Empresa</div>
+				<div class="card-value">R$ 0,00 <span class="card-up">↑ 0%</span></div>
+			</div>
+			<div class="card card-income">
+				<div class="card-label">Receita Total</div>
+				<div class="card-value">R$ 0,00</div>
+			</div>
+			<div class="card card-expense">
+				<div class="card-label">Despesa Total</div>
+				<div class="card-value">R$ 0,00</div>
+			</div>
+			<div class="card card-tax">
+				<div class="card-label">Impostos Totais</div>
+				<div class="card-value">R$ 0,00</div>
+			</div>
+		</div>
+
+		<!-- graficos e segmentacao -->
+		<div class="dashboard-graphs">
+			<div class="graph-card">
+				<div class="graph-header">
+					<span>Receita Mensal</span>
+					<span class="graph-rate">Taxa 0% <span class="graph-down">↓ 0%</span></span>
+				</div>
+				<div class="graph-value">Receita Total R$ 0,00 <span class="graph-up">↑ 0%</span></div>
+				<div style="position: relative; height: 180px; width: 0%; margin-top: auto;">
+					<canvas id="revenueChart"></canvas>
+				</div>
+			</div>
+			<div class="graph-card">
+				<div class="graph-header">
+					<span>Segmentação de Clientes</span>
+				</div>
+				<div class="graph-segment-total">Total <span class="segment-number">0</span></div>
+				<ul class="segment-list">
+					<li><span class="segment-color small-business"></span> Clientes Recorrentes <span class="segment-value">0</span></li>
+					<li><span class="segment-color enterprise"></span> Clientes VIP <span class="segment-value">0</span></li>
+					<li><span class="segment-color individuals"></span> Novos Clientes <span class="segment-value">0</span></li>
+				</ul>
+				<button class="btn-segment-details">Mais detalhes</button>
+			</div>
+		</div>
+
+		<!-- segunda linha de graficos -->
+		<div class="dashboard-graphs" style="margin-top: 18px;">
+			<div class="graph-card">
+				<div class="graph-header">
+					<span>Evolução do Saldo Total</span>
+					<span class="graph-rate">Taxa 0% <span class="graph-up">↑ 0%</span></span>
+				</div>
+				<div class="graph-value">Saldo Atual R$ 0,00</div>
+				<div style="position: relative; height: 180px; width: 0%; margin-top: auto;">
+					<canvas id="balanceChart"></canvas>
+				</div>
+			</div>
+			<div class="graph-card">
+				<div class="graph-header">
+					<span>Composição das Despesas</span>
+					<span class="graph-rate">R$ 0,00</span>
+				</div>
+				<div style="position: relative; height: 200px; width: 0%; display: flex; justify-content: center; align-items: center;">
+					<canvas id="expensesChart"></canvas>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<script type="module" src="/js/dashboard.js"></script>
+</MainLayout>

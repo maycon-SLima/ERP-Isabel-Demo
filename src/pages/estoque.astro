@@ -1,0 +1,102 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+---
+
+<MainLayout title="Estoque" currentPage="estoque">
+	<!-- estoque content -->
+	<section class="estoque-content">
+		<div class="estoque-header">
+			<div class="estoque-title">
+				<h2>Gerenciamento de Estoque</h2>
+				<p>Controle seus produtos, categorias e quantidades.</p>
+			</div>
+			<div class="estoque-actions">
+				<a href="/estoque-cadastro" class="btn-estoque-action"><i class="fas fa-plus"></i> Novo Produto</a>
+			</div>
+		</div>
+
+		<div class="estoque-filters">
+			<div class="search-box">
+				<i class="fas fa-search"></i>
+				<input type="text" id="search-input" placeholder="Buscar por Produto ou Código...">
+			</div>
+			<button id="btn-filter-toggle" class="btn-filter"><i class="fas fa-filter"></i> Filtrar</button>
+		</div>
+
+		<!-- painel de filtros avancados -->
+		<div id="advanced-filters" class="advanced-filters" style="display: none;">
+			<div class="form-group">
+				<label for="filter-category" class="form-label">Categoria</label>
+				<select id="filter-category" class="form-input">
+					<option value="">Todas as categorias</option>
+					<option value="Calças">Calças</option>
+					<option value="Blusas">Blusas</option>
+					<option value="Vestidos">Vestidos</option>
+					<option value="Casacos">Casacos</option>
+					<option value="Acessórios">Acessórios</option>
+				</select>
+			</div>
+			<div class="form-group">
+				<label for="filter-status" class="form-label">Status do Estoque</label>
+				<select id="filter-status" class="form-input">
+					<option value="">Todos os status</option>
+					<option value="in-stock">Em Estoque (> 10 itens)</option>
+					<option value="low-stock">Baixo Estoque (1 a 10 itens)</option>
+					<option value="out-of-stock">Sem Estoque (0 itens)</option>
+				</select>
+			</div>
+		</div>
+
+		<div class="estoque-table-container">
+			<table class="estoque-table">
+				<thead>
+					<tr>
+						<th>Código</th>
+						<th>Produto</th>
+						<th>Categoria</th>
+						<th>Fornecedor</th>
+						<th>Qtd.</th>
+						<th>Preço</th>
+						<th>Status</th>
+						<th>Ações</th>
+					</tr>
+				</thead>
+				<tbody id="estoque-table-body">
+				</tbody>
+			</table>
+		</div>
+	</section>
+
+	<!-- Modal de Histórico de Estoque -->
+	<div id="modal-historico" class="modal-overlay">
+		<div class="modal-container" style="max-width: 800px;">
+			<div class="modal-header">
+				<h3 id="historico-title">Histórico de Movimentações</h3>
+			</div>
+			<div class="modal-body">
+				<div class="estoque-table-container" style="max-height: 400px; overflow-y: auto;">
+					<table class="estoque-table">
+						<thead>
+							<tr>
+								<th>Data</th>
+								<th>Tipo</th>
+								<th>Qtd.</th>
+								<th>Motivo</th>
+								<th>Estoque Ant.</th>
+								<th>Estoque Novo</th>
+							</tr>
+						</thead>
+						<tbody id="historico-table-body">
+							<!-- Conteúdo injetado via JS -->
+						</tbody>
+					</table>
+				</div>
+			</div>
+			<div class="modal-footer">
+				<button id="btn-fechar-historico" class="btn-modal btn-modal-secondary">Fechar</button>
+			</div>
+		</div>
+	</div>
+
+	<script type="module" src="/js/estoque.js"></script>
+</MainLayout>

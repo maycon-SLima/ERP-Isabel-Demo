@@ -1,0 +1,72 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+---
+
+<MainLayout title="Meu Perfil" currentPage="perfil">
+	<section class="estoque-content">
+		<div class="estoque-header">
+			<div class="estoque-title">
+				<h2>Meu Perfil</h2>
+				<p>Gerencie suas informações de perfil e segurança.</p>
+			</div>
+		</div>
+
+		<div class="form-page-container" style="display: flex; flex-direction: column; gap: 2rem;">
+            <!-- Foto de Perfil -->
+            <div class="profile-section" style="background: var(--card-bg); padding: 1.5rem; border-radius: 8px; border: 1px solid var(--card-border);">
+                <h3>Foto de Perfil</h3>
+                <form id="form-profile-pic" class="page-form" style="margin-top: 1rem;">
+                    <div style="display: flex; align-items: center; gap: 1.5rem;">
+                        <img id="profile-preview" src="/assets/demo.svg" alt="Foto de Perfil" style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary-color);">
+                        <div class="form-group" style="flex: 1; margin-bottom: 0;">
+                            <label for="profile-pic-input" class="form-label">Selecionar nova foto</label>
+                            <input type="file" id="profile-pic-input" class="form-input" accept="image/*" style="padding-top: 8px;">
+                        </div>
+                    </div>
+                    <div style="margin-top: 1rem; display: flex; justify-content: flex-end;">
+                        <button class="btn-form-action btn-primary" type="submit">Salvar Foto</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Alterar Senha -->
+            <div class="password-section" style="background: var(--card-bg); padding: 1.5rem; border-radius: 8px; border: 1px solid var(--card-border);">
+                <h3>Senha desativada na demonstração</h3>
+                <form id="form-password" class="page-form" style="margin-top: 1rem;">
+                    <div class="form-group">
+                        <label for="old-password" class="form-label">Senha Antiga</label>
+                        <input disabled type="password" id="old-password" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="new-password" class="form-label">Nova Senha</label>
+                        <input disabled type="password" id="new-password" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirm-new-password" class="form-label">Confirmar Nova Senha</label>
+                        <input disabled type="password" id="confirm-new-password" class="form-input" required>
+                    </div>
+                    <div style="margin-top: 1rem; display: flex; justify-content: flex-end;">
+                        <button class="btn-form-action btn-primary" disabled type="submit">Atualizar Senha</button>
+                    </div>
+                </form>
+            </div>
+		</div>
+	</section>
+
+    <!-- Modal for feedback -->
+    <div id="custom-modal-overlay" class="modal-overlay">
+		<div class="modal-container">
+			<div class="modal-header">
+				<h3 id="modal-title"></h3>
+			</div>
+			<div class="modal-body">
+				<p id="modal-message"></p>
+			</div>
+			<div class="modal-footer">
+				<button id="modal-confirm-btn" class="btn-modal btn-modal-primary">OK</button>
+			</div>
+		</div>
+	</div>
+
+    <script type="module" src="/js/perfil.js"></script>
+</MainLayout>

@@ -1,0 +1,57 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+---
+
+<MainLayout title="Fornecedores" currentPage="fornecedores">
+	<!-- fornecedores content -->
+	<section class="estoque-content">
+		<div class="estoque-header">
+			<div class="estoque-title">
+				<h2>Gerenciamento de Fornecedores</h2>
+				<p>Mantenha seus fornecedores organizados e atualizados.</p>
+			</div>
+			<div class="estoque-actions">
+				<a href="/fornecedores-cadastro" class="btn-estoque-action"><i class="fas fa-plus"></i> Novo Fornecedor</a>
+			</div>
+		</div>
+
+		<div class="estoque-filters">
+			<div class="search-box">
+				<i class="fas fa-search"></i>
+				<input type="text" id="search-input" placeholder="Buscar por Nome, CNPJ ou Email...">
+			</div>
+			<button id="btn-filter-toggle" class="btn-filter"><i class="fas fa-filter"></i> Filtrar</button>
+		</div>
+
+		<!-- painel de filtros avancados -->
+		<div id="advanced-filters" class="advanced-filters" style="display: none;">
+			<div class="form-group">
+				<label for="filter-status" class="form-label">Status</label>
+				<select id="filter-status" class="form-input">
+					<option value="">Todos os status</option>
+					<option value="ativo">Ativo</option>
+					<option value="inativo">Inativo</option>
+				</select>
+			</div>
+		</div>
+
+		<div class="estoque-table-container">
+			<table class="estoque-table">
+				<thead>
+					<tr>
+						<th>Nome</th>
+						<th>CNPJ</th>
+						<th>Telefone</th>
+						<th>Email</th>
+						<th>Status</th>
+						<th>Ações</th>
+					</tr>
+				</thead>
+				<tbody id="fornecedores-table-body">
+				</tbody>
+			</table>
+		</div>
+	</section>
+
+	<script type="module" src="/js/fornecedores.js"></script>
+</MainLayout>

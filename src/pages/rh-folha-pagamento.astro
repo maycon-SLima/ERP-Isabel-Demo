@@ -1,0 +1,88 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+---
+
+<MainLayout title="Folha de Pagamento | RH e DP" currentPage="rh">
+	<section class="estoque-content">
+		<div class="estoque-header">
+			<div class="estoque-title">
+				<h2>Gestão de Folha de Pagamento</h2>
+				<p>Controle de salários, encargos e holerites dos colaboradores.</p>
+			</div>
+			<div class="estoque-actions" style="display: flex; gap: 12px;">
+                <a href="/rh" class="btn-filter" style="text-decoration: none; display: flex; align-items: center; justify-content: center;"><i class="fas fa-arrow-left"></i> Voltar</a>
+				<button class="btn-estoque-action" id="btn-processar"><i class="fas fa-cogs"></i> Processar Folha</button>
+			</div>
+		</div>
+
+        <!-- Dashboard Cards for Payroll -->
+		<div class="dashboard-cards" style="margin-bottom: 24px;">
+			<div class="card card-balance">
+				<div class="card-label">Total Bruto</div>
+				<div class="card-value" id="resumo-bruto">R$ 0,00</div>
+			</div>
+			<div class="card card-expense" style="border-left-color: #ef5350;">
+				<div class="card-label">Encargos e Descontos</div>
+				<div class="card-value" id="resumo-encargos">R$ 0,00</div>
+			</div>
+			<div class="card card-income" style="border-left-color: #4CAF50;">
+				<div class="card-label">Líquido a Pagar</div>
+				<div class="card-value" id="resumo-liquido">R$ 0,00</div>
+			</div>
+		</div>
+
+		<div class="estoque-filters">
+			<div class="search-box">
+				<i class="fas fa-search"></i>
+				<input type="text" id="searchInput" placeholder="Buscar funcionário...">
+			</div>
+            <select id="mesFilter" class="form-input" style="max-width: 150px;">
+                <option value="01">Janeiro</option>
+                <option value="02">Fevereiro</option>
+                <option value="03">Março</option>
+                <option value="04">Abril</option>
+                <option value="05">Maio</option>
+                <option value="06" selected>Junho</option>
+                <option value="07">Julho</option>
+                <option value="08">Agosto</option>
+                <option value="09">Setembro</option>
+                <option value="10">Outubro</option>
+                <option value="11">Novembro</option>
+                <option value="12">Dezembro</option>
+            </select>
+            <select id="anoFilter" class="form-input" style="max-width: 120px;">
+                <option value="2026" selected>2026</option>
+                <option value="2025">2025</option>
+            </select>
+            <select id="statusFilter" class="form-input" style="max-width: 150px;">
+                <option value="todos">Todos Status</option>
+                <option value="pendente">Pendente</option>
+                <option value="processado">Processado</option>
+                <option value="pago">Pago</option>
+            </select>
+			<button class="btn-filter" id="clearFilters"><i class="fas fa-times"></i> Limpar</button>
+		</div>
+
+		<div class="estoque-table-container">
+			<table class="estoque-table">
+				<thead>
+					<tr>
+						<th>Funcionário</th>
+						<th>Cargo</th>
+						<th>Salário Base</th>
+                        <th>Proventos</th>
+                        <th>Descontos</th>
+						<th>Líquido</th>
+                        <th>Status</th>
+						<th>Ações</th>
+					</tr>
+				</thead>
+				<tbody id="folha-table-body">
+					<tr><td colspan="8" style="text-align: center;">Carregando folha de pagamento...</td></tr>
+				</tbody>
+			</table>
+		</div>
+	</section>
+
+	<script type="module" src="/js/rh-folha-pagamento.js"></script>
+</MainLayout>
