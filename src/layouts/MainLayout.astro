@@ -17,7 +17,7 @@ const links = {dashboard:'Visão geral', estoque:'Estoque', vendas:'Vendas', for
 <body>
   {section ? <>
     <a class="skip" href="#conteudo">Ir ao conteúdo</a>
-    <aside id="menu">
+    <aside id="menu" inert>
       <div class="brand"><img src="/assets/demo.svg" alt="" width="36"/>Isabel</div>
       <nav aria-label="Principal">
         {Object.entries(links).map(([id,label],i) => <>
@@ -28,7 +28,7 @@ const links = {dashboard:'Visão geral', estoque:'Estoque', vendas:'Vendas', for
       <a class="account" href="/perfil/"><b>VD</b><span>Visitante Demo<small>Ver perfil</small></span></a>
     </aside>
     <div id="workspace">
-      <header>
+      <header inert>
         <button class="plain mobile" id="open" aria-label="Abrir menu" aria-controls="menu" aria-expanded="false"><Icon name="menu"/></button>
         <strong>Loja Isabel</strong><span class="pill">Demo local</span>
         <a class="desktop" href="/configuracoes/">Preferências</a>

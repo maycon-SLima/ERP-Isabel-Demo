@@ -60,3 +60,5 @@ if (data && location.search === '?restaurado') history.replaceState(null,'',loca
 if (!data) {
   for (const button of document.querySelectorAll('main button')) button.disabled = true
 }
+document.querySelector('header').inert = false
+menu.inert = false

@@ -8,3 +8,4 @@ document.querySelector('#enter').onclick = async () => {
     document.querySelector('[role=status]').textContent = 'Permita o armazenamento da sessão neste navegador.'
   }
 }
+document.querySelector('#enter').disabled = false
