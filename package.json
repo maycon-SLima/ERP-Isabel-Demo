@@ -8,9 +8,6 @@
     "build": "astro build",
     "preview": "astro preview"
   },
-  "dependencies": {
-    "firebase": "^10.12.2"
-  },
   "devDependencies": {
     "astro": "^4.14.0",
     "typescript": "^5.4.5"
