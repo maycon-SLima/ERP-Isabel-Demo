@@ -56,6 +56,7 @@ try {
 } catch {
   notify('Não foi possível ler a demo. Confira as permissões do navegador ou use Restaurar demo no topo.')
 }
+if (data && location.search === '?restaurado') history.replaceState(null,'',location.pathname)
 if (!data) {
   for (const button of document.querySelectorAll('main button')) button.disabled = true
 }

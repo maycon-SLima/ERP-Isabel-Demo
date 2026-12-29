@@ -59,6 +59,8 @@ const {title,section,rows,links,child} = Astro.props
     {section==='perfil' && <a class="button wide" href="/configuracoes/">Preferências</a>}
   </section>
   {links.length>0 && <section class="card quick"><h2>Consultas</h2>
-    {links.map(([slug,label,items]) => <a class="row" href={'/'+slug+'/'}>{label}<small>{items.length?'Ver →':'Indisponível'}</small></a>)}
+    {links.map(([slug,label,items]) => items.length
+      ? <a class="row" href={'/'+slug+'/'}>{label}<small>Ver →</small></a>
+      : <div class="row">{label}<small>Indisponível</small></div>)}
   </section>}
 </Layout>

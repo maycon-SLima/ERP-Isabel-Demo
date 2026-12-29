@@ -19,7 +19,7 @@ function render() {
     const row = element('div','','row')
     const info = element('div',new Date(marks[0]).toLocaleDateString('pt-BR'))
     info.append(element('small',marks.map(time).join(' · ')))
-    row.append(info,element('strong',marks.length===4 ? duration(worked(marks)) : 'Incompleta'))
+    row.append(info,element('strong',marks.length===4 ? duration(worked(marks)) : marks === day ? 'Em andamento' : 'Incompleta'))
     $('history').append(row)
   }
 }

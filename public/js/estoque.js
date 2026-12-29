@@ -30,7 +30,10 @@ function render() {
 
 if (data) {
   if (location.search === '?baixo') $('stock').value = 'low'
-  if (location.search === '?salvo') notify('Produto salvo neste navegador.')
+  if (location.search === '?salvo') {
+    notify('Produto salvo neste navegador.')
+    history.replaceState(null,'',location.pathname)
+  }
   for (const id of ['search','category','stock']) $(id).oninput = render
   $('clear').onclick = () => {
     $('search').value = $('category').value = ''
