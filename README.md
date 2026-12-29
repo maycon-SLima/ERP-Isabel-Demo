@@ -1,32 +1,34 @@
-# ERP Isabel · Demonstração
+# ERP Isabel · Varejo de moda
 
-Antes de abrir a loja, a equipe quer conferir o saldo do dia, ver quais vestidos estão com poucas unidades e consultar o relógio de ponto. O ERP Isabel reúne essas três tarefas em uma interface para o varejo de moda.
+Quais peças precisam de reposição antes de abrir a loja? Na Isabel, o painel leva direto aos produtos com poucas unidades. Ajuste uma quantidade, volte à visão geral e veja o efeito no catálogo.
 
-Esta versão de portfólio roda com uma loja fictícia. Clique em **Abrir demonstração** para entrar como visitante, sem cadastro ou senha.
+Esta demonstração de portfólio usa uma loja fictícia. Clique em **Abrir demonstração** para entrar como visitante, sem cadastro ou senha.
 
-<p align="center">
-  <img src="docs/entrada.png" width="31%" alt="Tela de entrada no celular com o botão Abrir demonstração">
-  <img src="docs/painel-celular.png" width="31%" alt="Painel no celular com cartões de saldo, receita, despesas e impostos">
-  <img src="docs/ponto-celular.png" width="31%" alt="Relógio de ponto e início do resumo diário no tema escuro">
-</p>
+![Painel da Isabel com vendas diárias, 119 peças em estoque e três produtos para repor](docs/painel.png)
 
 ## Um passeio pela loja
 
-1. **Início.** Confira os quatro indicadores do painel. Os valores começam zerados. Use as setas para expandir o menu lateral e o botão no topo para alternar entre os temas claro e escuro.
-2. **Estoque.** Clique em **Filtrar**, escolha **Vestidos** e selecione **Baixo Estoque (1 a 10 itens)**. O catálogo da demo está vazio, por isso a tabela mostra “Nenhum produto encontrado”.
-3. **Novo Produto.** Abra o formulário e experimente preencher o nome, o código, a categoria e o preço. [Veja um exemplo com um vestido de linho](docs/cadastro.png). O produto não será salvo.
+1. **Visão geral** reúne o faturamento, os pedidos de uma semana de exemplo e os saldos locais. Abra **Consultar valores por dia** para ler os números do gráfico.
+2. Em **Revisar estoque**, filtre por **Vestidos**. Edite o Vestido Aurora de 3 para 12 peças. O painel passa de 119 para 128 peças e a lista de reposição cai de três para dois produtos.
+3. Em **Novo produto**, experimente [cadastrar um vestido de linho](docs/cadastro.png). Use um código único, como `VE-101`, e informe o preço em reais. Recarregue a página para conferir o registro.
 
-![Estoque no computador com filtros de vestidos e baixo estoque aplicados à tabela vazia](docs/estoque.png)
+![Estoque da loja com filtros por categoria e disponibilidade, preços, códigos e quantidades](docs/estoque.png)
 
-Em **Marcação de Ponto**, acompanhe o relógio e veja onde aparecem os horários de entrada, intervalo e saída. No computador, o resumo fica ao lado do relógio. No celular, ele aparece logo abaixo.
+## Do balcão ao celular
 
-![Marcação de ponto no computador com relógio, resumo de horas e histórico vazio](docs/ponto.png)
+Abra **Meu ponto** para registrar entrada, intervalo, retorno e saída. A simulação usa a hora do dispositivo e desconta o intervalo. Cada dia comporta uma jornada com quatro marcações. [Veja a jornada no computador](docs/ponto.png).
 
-Para sair, abra o menu **Visitante Demo** e clique em **Logout**. Se tentar voltar a `/dashboard/` na mesma aba, a aplicação redireciona para a entrada.
+<p align="center">
+  <img src="docs/entrada.png" width="31%" alt="Entrada da demonstração no celular">
+  <img src="docs/painel-celular.png" width="31%" alt="Indicadores e gráfico de vendas no celular">
+  <img src="docs/ponto-celular.png" width="31%" alt="Jornada em andamento após a primeira entrada, no tema escuro">
+</p>
+
+O botão **Sair** encerra a sessão na aba atual. O estoque e as marcações continuam no navegador. Para começar de novo, use a seta circular **Restaurar demo** e confirme em **Restaurar dados**. O tema escolhido é preservado.
 
 ## Rodar localmente
 
-Use Git, Node.js e npm. A demonstração foi testada com Node.js 26 e npm 11. Não é preciso configurar banco de dados, conta de nuvem ou arquivo `.env`.
+Use Git, Node.js e npm. A versão testada usa Node.js 26 e npm 11. Não é preciso configurar conta, arquivo `.env` ou banco de dados.
 
 ```sh
 git clone https://github.com/maycon-SLima/ERP-Isabel-Demo.git
@@ -36,18 +38,18 @@ npm run build
 npm run preview -- --host 127.0.0.1 --port 4321
 ```
 
-Abra [a entrada da demo](http://127.0.0.1:4321/login/) depois que o servidor iniciar. Se o terminal indicar outra porta, use a porta exibida e mantenha o caminho `/login/`. Para encerrar, pressione `Ctrl+C`. Durante o desenvolvimento, use `npm run dev`.
+Abra [a entrada da demo](http://127.0.0.1:4321/login/). Se o terminal indicar outra porta, use a porta exibida. Encerre com `Ctrl+C`. Para desenvolver, use `npm run dev`.
 
 ## Como funciona
 
-| Parte do projeto | Onde encontrar |
+| Parte | Implementação |
 | --- | --- |
-| Páginas e navegação | O [Astro](src/pages/) gera as páginas estáticas. O [layout compartilhado](src/layouts/MainLayout.astro) reúne menu lateral, cabeçalho e perfil. |
-| Interface | [CSS](public/css/) define os temas e a disposição dos componentes. [JavaScript](public/js/) controla a interação em cada tela. O painel usa [Chart.js](public/js/dashboard.js). |
-| Sessão | [auth.js](public/js/auth.js) guarda o estado do visitante em `sessionStorage` na aba atual. [protected.js](public/js/protected.js) verifica esse estado ao abrir o painel. |
-| Dados | [demo.js](public/js/demo.js) simula consultas vazias e desativa operações de escrita. |
+| Interface | O Astro gera páginas estáticas com [layout compartilhado](src/layouts/MainLayout.astro), [CSS responsivo](public/css/loja.css) e ícones locais. |
+| Painel | O [gráfico em SVG](src/pages/dashboard.astro) e as consultas usam a mesma [semana fictícia](public/js/semana.js). |
+| Dados | O [modelo da loja](public/js/loja.js) valida preços em centavos, códigos, quantidades e jornadas. As alterações ficam em `localStorage` e o acesso de visitante usa `sessionStorage`. |
+| Testes | `node --test` verifica as regras locais. Com a prévia na porta 4321, Edge e Playwright para Python 1.66.1 instalados, rode `python tests/fluxo.py` para testar [o fluxo em duas larguras](tests/fluxo.py). |
 
-**Limites da demonstração.** A sessão é uma simulação no navegador. Os botões de cadastro e ponto não persistem produtos ou jornadas. Use apenas dados fictícios. O SDK do Firebase consta nas dependências, mas a demo não se conecta a uma base de produção. Fontes, ícones e gráficos dependem de CDNs públicas.
+**Limites da demo.** As vendas da semana são fixas. Equipe, financeiro, logística e fornecedores exibem consultas ilustrativas. Áreas sem dados estão identificadas. Não há emissão de documentos, pagamentos, autenticação real ou sincronização com serviços externos. Use somente dados fictícios em um navegador de teste. Qualquer pessoa com acesso ao mesmo perfil do navegador pode consultar ou restaurar os registros locais.
 
 ## Licença
 
