@@ -1,0 +1,64 @@
+---
+import Layout from '../layouts/MainLayout.astro'
+import { revenue, orders, week } from '../../public/js/semana.js'
+import { money } from '../../public/js/loja.js'
+
+export function getStaticPaths() {
+  const sales = money(revenue*100)
+  const payroll = [['Loja','R$ 4.200,00'],['Expedição','R$ 1.800,00']]
+  const suppliers = [['Ateliê Norte','Vestuário'],['Linha Sul','Acessórios']]
+  const team = [['Atendimento','2 pessoas'],['Expedição','1 pessoa']]
+  const shipping = [['Separação',5],['Em trânsito',12],['Entregues',orders-17]]
+  const finance = [
+    ['faturamento','Faturamento',[['Vendas na semana',sales],['Pedidos',orders]]],
+    ['contas-a-receber','Contas a receber',[['Cartões','R$ 2.500,00']]],
+    ['contas-a-pagar/despesas-fixas','Despesas fixas',[['Aluguel','R$ 1.200,00']]],
+    ['contas-a-pagar/folha-pagamento','Folha de pagamento',payroll],
+    ['contas-a-pagar/fornecedores','Compras a pagar',[['Ateliê Norte','R$ 900,00']]],
+    ['contas-a-pagar/pagamentos-bancarios','Pagamentos bancários',[]],
+    ['contabilidade/balanco','Balanço patrimonial',[]],
+    ['contabilidade/dre','Resultado do exercício',[]],
+    ['contabilidade/fluxo-caixa','Fluxo de caixa',[['Recebimentos',money((revenue-2500)*100)],['Saídas','R$ 3.000,00']]]
+  ]
+  const people = [
+    ['funcionarios','Quadro da loja',team],
+    ['folha-pagamento','Folha de pagamento',payroll],
+    ['ponto','Ponto da equipe',[]],
+    ['avaliacao','Avaliações',[]],
+    ['treinamentos','Treinamentos',[['Atendimento','3 participantes']]],
+    ['vagas','Vagas',[]]
+  ]
+  const routes = [
+    ['vendas','Vendas',week.map(([day,total,n]) => [day+' · '+n+' pedidos',money(total*100)])],
+    ['fornecedores','Fornecedores',suppliers],
+    ['logistica','Logística',shipping],
+    ['financeiro','Financeiro',[['Faturado',sales],['A receber','R$ 2.500,00']]],
+    ['rh','Equipe',team],
+    ['perfil','Visitante Demo',[['Acesso','Simulado'],['Sessão','Aba atual']]],
+    ['configuracoes','Preferências',[['Lua','Alternar tema'],['Seta circular','Restaurar dados'],['Porta','Sair da demo']]],
+    ...finance.map(([slug,title,rows]) => ['financeiro/'+slug,title,rows]),
+    ...people.map(([slug,title,rows]) => ['rh-'+slug,title,rows]),
+    ['vendas-cadastro','Nova venda',[]],['fornecedores-cadastro','Novo fornecedor',[]],
+    ['logistica-cadastro','Nova remessa',[]],['rh-funcionarios-cadastro','Nova contratação',[]]
+  ]
+  return routes.map(([rota,title,rows]) => {
+    const section = rota.split(/[-/]/)[0]
+    const links = routes.filter(([path]) => path.startsWith(rota==='rh'?'rh-':rota+'/') && !path.endsWith('cadastro'))
+    return {params:{rota},props:{title,section,rows,links,child:section!==rota}}
+  })
+}
+const {title,section,rows,links,child} = Astro.props
+---
+<Layout section={section} title={title}>
+  <a slot="actions" href={child?'/'+section+'/':'/dashboard/'}>← {child?'Voltar':'Visão geral'}</a>
+  <section class="card">
+    <h2>{rows.length?'Consulta de exemplo':'Área indisponível nesta demo'}</h2>
+    <p>{rows.length?'Dados fictícios para consulta. Nenhuma operação é enviada.':'Explore o estoque ou registre uma jornada local em Meu ponto.'}</p>
+    {rows.map(([label,value]) => <div class="row">{label}<strong>{value}</strong></div>)}
+    {section==='rh' && <a class="button wide" href="/ponto/">Abrir meu ponto</a>}
+    {section==='perfil' && <a class="button wide" href="/configuracoes/">Preferências</a>}
+  </section>
+  {links.length>0 && <section class="card quick"><h2>Consultas</h2>
+    {links.map(([slug,label,items]) => <a class="row" href={'/'+slug+'/'}>{label}<small>{items.length?'Ver →':'Indisponível'}</small></a>)}
+  </section>}
+</Layout>
