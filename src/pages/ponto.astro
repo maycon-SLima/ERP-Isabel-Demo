@@ -1,7 +1,8 @@
 ---
 import Layout from '../layouts/MainLayout.astro'
 ---
-<Layout section="ponto" title="Meu ponto" script="/js/ponto.js">
+<Layout currentPage="ponto" title="Marcação de Ponto">
+  <section class="jornada"><h2>Meu ponto</h2><p role="status" id="notice"></p>
   <div class="columns">
     <section class="card clock">
       <span class="pill" id="stage"></span>
@@ -15,4 +16,6 @@ import Layout from '../layouts/MainLayout.astro'
     </section>
   </div>
   <section class="card quick"><h2>Histórico local</h2><div id="history"></div></section>
+  </section>
+  <script type="module" src="/js/ponto.js"></script>
 </Layout>

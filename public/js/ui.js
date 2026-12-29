@@ -1,64 +1,146 @@
-import { checkAuth } from './protected.js'
-import { logout } from './auth.js'
-import { key, read } from './loja.js'
+import { getUserData, logout } from './auth.js';
 
-export const $ = id => document.getElementById(id)
-export function notify(text) {
-  $('notice').textContent = text
-}
-export function element(tag, text, style = '') {
-  const node = document.createElement(tag)
-  node.textContent = text
-  node.className = style
-  return node
+export async function setupSharedUI(user) {
+    if (document.body.dataset.ready) return;
+    document.body.dataset.ready = "true";
+
+    const appContainer = document.getElementById('app-container');
+    if (appContainer) appContainer.style.display = 'flex';
+
+    const userData = await getUserData(user.uid);
+    let displayName = user.email.split('@')[0];
+    let storeName = "nomeLoja";
+
+    if (userData) {
+        if (userData.nomeReal) displayName = userData.nomeReal;
+        if (userData.nomeLoja) storeName = userData.nomeLoja;
+        if (userData.cargo) sessionStorage.setItem('userRole', userData.cargo);
+    }
+
+    const userNameEl = document.getElementById('userName');
+    if (userNameEl) userNameEl.textContent = displayName;
+
+    const userEmailEl = document.getElementById('userEmail');
+    if (userEmailEl) userEmailEl.textContent = user.email;
+
+    const storeNameElement = document.querySelector('.sidebar-store-name');
+    if (storeNameElement) storeNameElement.textContent = storeName;
+
+    const userGreetingEl = document.getElementById('userGreeting');
+    if (userGreetingEl) userGreetingEl.textContent = displayName.split(' ')[0];
+
+    const breadcrumbEl = document.getElementById('breadcrumb');
+    if (breadcrumbEl) {
+        breadcrumbEl.textContent = document.title;
+    }
+
+    const nameParts = displayName.trim().split(/\s+/);
+    let initials = nameParts[0][0].toUpperCase();
+    if (nameParts.length > 1) {
+        initials += nameParts[nameParts.length - 1][0].toUpperCase();
+    } else if (nameParts[0].length > 1) {
+        initials += nameParts[0][1].toUpperCase();
+    }
+
+    const localSavedPic = localStorage.getItem(`profile_pic_${user.uid}`);
+
+    document.querySelectorAll('.user-avatar').forEach(avatar => {
+        if (localSavedPic && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(localSavedPic)) {
+            avatar.style.setProperty('background-image', `url("${localSavedPic}")`, 'important');
+            avatar.style.setProperty('background-size', 'cover', 'important');
+            avatar.style.setProperty('background-position', 'center', 'important');
+            avatar.style.setProperty('background-color', 'transparent', 'important');
+            avatar.textContent = "";
+        } else if (user.photoURL) {
+            avatar.style.setProperty('background-image', `url("${user.photoURL}")`, 'important');
+            avatar.style.setProperty('background-size', 'cover', 'important');
+            avatar.style.setProperty('background-position', 'center', 'important');
+            avatar.style.setProperty('background-color', 'transparent', 'important');
+            avatar.textContent = "";
+        } else {
+            avatar.textContent = initials;
+            avatar.style.setProperty('background-image', 'none', 'important');
+            avatar.style.setProperty('background-color', 'var(--accent)', 'important');
+        }
+    });
+
 }
 
-const menu = $('menu')
-const drawer = $('drawer')
-$('open').onclick = () => {
-  drawer.append(menu)
-  drawer.showModal()
-  $('open').setAttribute('aria-expanded','true')
-}
-$('close').onclick = () => drawer.close()
-drawer.onclose = () => {
-  $('workspace').before(menu)
-  $('open').setAttribute('aria-expanded','false')
-}
-$('theme').onclick = () => {
-  const root = document.documentElement
-  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'
-  try { localStorage.setItem('isabel.theme',root.dataset.theme) }
-  catch { notify('O tema vale só nesta página.') }
-}
-$('logout').onclick = async () => {
-  await logout()
-  location.replace('/login/')
-}
-$('reset').onclick = () => $('confirm').showModal()
-$('cancel').onclick = () => $('confirm').close()
-$('restore').onclick = () => {
-  $('confirm').close()
-  try {
-    localStorage.removeItem(key)
-    location.replace('/dashboard/?restaurado')
-  } catch { notify('O navegador bloqueou a restauração.') }
-}
-window.addEventListener('pageshow', e => { if (e.persisted) location.reload() })
+export function showCustomConfirm(title, message) {
 
-export let data
-try {
-  if (await checkAuth()) {
-    data = read()
-    $('page').hidden = false
-    notify(location.search === '?restaurado' ? 'Dados de exemplo restaurados.' : '')
-  }
-} catch {
-  notify('Não foi possível ler a demo. Confira as permissões do navegador ou use Restaurar demo no topo.')
+    const modalOverlay = document.getElementById('custom-modal-overlay');
+    const modalTitle = document.getElementById('modal-title');
+    const modalMessage = document.getElementById('modal-message');
+    const modalConfirmBtn = document.getElementById('modal-confirm-btn');
+    const modalCancelBtn = document.getElementById('modal-cancel-btn');
+
+    if (!modalOverlay || !modalTitle || !modalMessage || !modalConfirmBtn || !modalCancelBtn) {
+        console.error("Elementos do modal de confirmação não encontrados no DOM.");
+        return Promise.resolve(false); // falha silenciosamente
+    }
+
+    return new Promise((resolve) => {
+        modalTitle.textContent = title;
+        modalMessage.textContent = message;
+
+        modalConfirmBtn.style.display = 'inline-block';
+        modalCancelBtn.style.display = 'inline-block';
+        modalConfirmBtn.textContent = 'Confirmar';
+
+        modalOverlay.classList.add('show');
+        modalConfirmBtn.focus();
+
+        const confirmHandler = () => {
+            cleanup();
+            resolve(true);
+        };
+
+        const cancelHandler = () => {
+            cleanup();
+            resolve(false);
+        };
+
+        const cleanup = () => {
+            modalOverlay.classList.remove('show');
+            modalConfirmBtn.removeEventListener('click', confirmHandler);
+            modalCancelBtn.removeEventListener('click', cancelHandler);
+        };
+
+        modalConfirmBtn.addEventListener('click', confirmHandler);
+        modalCancelBtn.addEventListener('click', cancelHandler);
+    });
 }
-if (data && location.search === '?restaurado') history.replaceState(null,'',location.pathname)
-if (!data) {
-  for (const button of document.querySelectorAll('main button')) button.disabled = true
+
+export function showCustomAlert(title, message) {
+
+    const modalOverlay = document.getElementById('custom-modal-overlay');
+    const modalTitle = document.getElementById('modal-title');
+    const modalMessage = document.getElementById('modal-message');
+    const modalConfirmBtn = document.getElementById('modal-confirm-btn');
+    const modalCancelBtn = document.getElementById('modal-cancel-btn');
+
+    if (!modalOverlay || !modalTitle || !modalMessage || !modalConfirmBtn || !modalCancelBtn) {
+        console.error("Elementos do modal de alerta não encontrados no DOM.");
+        return Promise.resolve(); // retorna uma promessa resolvida para nao quebrar a cadeia de await
+    }
+
+    return new Promise((resolve) => {
+        modalTitle.textContent = title;
+        modalMessage.textContent = message;
+
+        modalConfirmBtn.style.display = 'inline-block';
+        modalCancelBtn.style.display = 'none';
+        modalConfirmBtn.textContent = 'OK';
+
+        modalOverlay.classList.add('show');
+        modalConfirmBtn.focus();
+
+        const okHandler = () => {
+            modalOverlay.classList.remove('show');
+            modalConfirmBtn.removeEventListener('click', okHandler);
+            resolve(); // resolve a promessa quando o usuario clica em ok
+        };
+
+        modalConfirmBtn.addEventListener('click', okHandler);
+    });
 }
-document.querySelector('header').inert = false
-menu.inert = false

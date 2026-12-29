@@ -1,0 +1,140 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+---
+
+<MainLayout title="Vendas - Nova Venda" currentPage="vendas">
+	<section class="cadastro-content">
+		<div class="form-page-header">
+			<h2>Registrar Nova Venda</h2>
+			<p>Preencha os dados abaixo para concluir uma venda, deduzir estoque e lançar no financeiro.</p>
+		</div>
+		<div class="form-page-container">
+			<form id="form-nova-venda" class="page-form">
+				
+				<!-- Seção Cliente -->
+				<div class="form-row">
+					<div class="form-group">
+						<label for="venda-cliente-nome" class="form-label">Nome do Cliente</label>
+						<input type="text" id="venda-cliente-nome" class="form-input" required placeholder="Cliente fictício">
+					</div>
+					<div class="form-group">
+						<label for="venda-cliente-doc" class="form-label">CPF/CNPJ (Opcional)</label>
+						<input type="text" id="venda-cliente-doc" class="form-input" placeholder="000.000.000-00">
+					</div>
+				</div>
+
+				<!-- Seção Carrinho / Produtos -->
+				<div class="form-row" style="align-items: flex-end;">
+					<div class="form-group" style="flex: 2;">
+						<label for="venda-produto-select" class="form-label">Produto</label>
+						<select id="venda-produto-select" class="form-input">
+							<option value="" disabled selected>Carregando produtos disponíveis...</option>
+						</select>
+					</div>
+					<div class="form-group" style="flex: 1;">
+						<label for="venda-produto-qtd" class="form-label">Quantidade</label>
+						<input type="number" id="venda-produto-qtd" class="form-input" min="1" value="1">
+					</div>
+					<div class="form-group">
+						<button type="button" id="btn-add-item" class="btn-form-action btn-secondary" style="height: 42px; margin-bottom: 0;">
+							<i class="fas fa-plus"></i> Adicionar
+						</button>
+					</div>
+				</div>
+
+				<div class="form-row">
+					<div class="table-container" style="width: 100%; margin-top: 15px; margin-bottom: 20px;">
+						<table class="estoque-table">
+							<thead>
+								<tr>
+									<th>Produto</th>
+									<th>Qtd</th>
+									<th>V. Unit (R$)</th>
+									<th>Subtotal (R$)</th>
+									<th>Ações</th>
+								</tr>
+							</thead>
+							<tbody id="carrinho-tbody">
+								<tr>
+									<td colspan="5" style="text-align: center; color: #666;">Nenhum item adicionado.</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+
+				<!-- Seção Pagamento e Totais -->
+				<div class="form-row">
+					<div class="form-group" style="display: flex; flex-direction: column; align-items: flex-end; justify-content: center; width: 100%;">
+						<span style="font-size: 14px; color: #666;">Valor Total:</span>
+						<strong id="venda-valor-total" style="font-size: 24px; color: #2e7d32;">R$ 0,00</strong>
+					</div>
+				</div>
+
+			</form>
+			<div class="form-page-footer">
+				<a href="/vendas" class="btn-form-action btn-secondary">Cancelar</a>
+				<button class="btn-form-action btn-primary" form="form-nova-venda" type="submit" id="btn-finalizar-venda" disabled>Finalizar Venda</button>
+			</div>
+		</div>
+	</section>
+
+	<!-- Modal de Checkout (PDV) -->
+	<div id="modal-checkout" class="modal-overlay">
+		<div class="modal-container" style="max-width: 500px; text-align: center;">
+			<div class="modal-header">
+				<h3>Checkout / Pagamento</h3>
+			</div>
+			<div class="modal-body">
+				<h2 id="checkout-valor-total" style="color: #2e7d32; margin-bottom: 20px;">R$ 0,00</h2>
+				
+				<div class="form-group" style="text-align: left;">
+					<label class="form-label">Forma de Pagamento</label>
+					<select id="checkout-pagamento" class="form-input">
+						<option value="" disabled selected>Selecione...</option>
+						<option value="Dinheiro">Dinheiro</option>
+						<option value="PIX">PIX</option>
+						<option value="Cartão de Crédito">Cartão de Crédito</option>
+						<option value="Cartão de Débito">Cartão de Débito</option>
+						<option value="Link de Pagamento">Link de Pagamento</option>
+					</select>
+				</div>
+
+				<!-- Dinheiro -->
+				<div id="checkout-dinheiro" style="display: none; text-align: left; margin-top: 15px; background: #f9f9f9; padding: 10px; border-radius: 5px;">
+					<div class="form-group">
+						<label class="form-label">Valor Recebido (R$)</label>
+						<input type="number" id="checkout-recebido" class="form-input" step="0.01" placeholder="Ex: 50.00">
+					</div>
+					<p style="font-size: 16px; margin-top: 10px;">Troco: <strong id="checkout-troco" style="font-size: 18px;">R$ 0,00</strong></p>
+				</div>
+
+				<!-- PIX -->
+				<div id="checkout-pix" style="display: none; margin-top: 15px;">
+					<p style="margin-bottom: 10px;">Escaneie o QR Code abaixo para pagar via PIX:</p>
+					<img id="checkout-qr-code" src="" alt="QR Code PIX" style="width: 160px; height: 160px; border: 1px solid #ddd; border-radius: 8px; padding: 5px;">
+					<p style="margin-top: 10px; font-size: 12px; color: #666;">(Simulação)</p>
+				</div>
+
+				<!-- Cartão -->
+				<div id="checkout-cartao" style="display: none; margin-top: 15px; padding: 20px; border: 1px dashed #ccc; border-radius: 5px;">
+					<i class="fas fa-credit-card" style="font-size: 40px; color: #555; margin-bottom: 10px;"></i>
+					<p id="checkout-status-cartao">Aguardando inserção/aproximação do cartão...</p>
+				</div>
+                
+                <!-- Link de Pagamento -->
+				<div id="checkout-link" style="display: none; margin-top: 15px; padding: 20px; border: 1px dashed #ccc; border-radius: 5px;">
+					<i class="fas fa-link" style="font-size: 40px; color: #555; margin-bottom: 10px;"></i>
+					<p>Envie o link de pagamento para o cliente:</p>
+                    <input type="text" id="checkout-link-url" class="form-input" readonly value="" style="margin-top: 10px; text-align: center;">
+				</div>
+			</div>
+			<div class="modal-footer">
+				<button id="btn-fechar-checkout" class="btn-modal btn-modal-secondary">Cancelar</button>
+				<button id="btn-confirmar-checkout" class="btn-modal btn-modal-primary">Confirmar Pagamento</button>
+			</div>
+		</div>
+	</div>
+
+	<script type="module" src="/js/vendasCadastro.js"></script>
+</MainLayout>

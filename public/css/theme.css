@@ -1,0 +1,90 @@
+/* Theme Variables - Light Mode */
+:root {
+  --theme-transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+
+  /* Light Mode */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f5f5f5;
+  --bg-tertiary: #efefef;
+  
+  --text-primary: #1a1a1a;
+  --text-secondary: #555555;
+  --text-tertiary: #888888;
+  
+  --sidebar-bg: #f8f8f8;
+  --sidebar-text: #1a1a1a;
+  --sidebar-border: #e0e0e0;
+  --sidebar-hover: #e8e8e8;
+  
+  --topbar-bg: #ffffff;
+  --topbar-text: #1a1a1a;
+  --topbar-border: #e0e0e0;
+  
+  --card-bg: #ffffff;
+  --card-border: #e0e0e0;
+  --card-shadow: rgba(0, 0, 0, 0.05);
+  
+  --input-bg: #ffffff;
+  --input-border: #cccccc;
+  --input-text: #1a1a1a;
+  
+  --btn-primary-bg: #58af9b;
+  --btn-primary-text: #ffffff;
+  --btn-secondary-bg: #e8e8e8;
+  --btn-secondary-text: #1a1a1a;
+  
+  --accent: #58af9b;
+  --status-success: #4caf50;
+  --status-warning: #ff9800;
+  --status-error: #f44336;
+  --status-info: #2196f3;
+}
+
+/* Dark Mode */
+html[data-theme="dark"] {
+  --bg-primary: #121212;
+  --bg-secondary: #1e1e1e;
+  --bg-tertiary: #2a2a2a;
+  
+  --text-primary: #f0f0f0;
+  --text-secondary: #b0b0b0;
+  --text-tertiary: #808080;
+  
+  --sidebar-bg: #1a1a1a;
+  --sidebar-text: #e8e8e8;
+  --sidebar-border: #333333;
+  --sidebar-hover: #2a2a2a;
+  
+  --topbar-bg: #1e1e1e;
+  --topbar-text: #e8e8e8;
+  --topbar-border: #333333;
+  
+  --card-bg: #242424;
+  --card-border: #3a3a3a;
+  --card-shadow: rgba(0, 0, 0, 0.4);
+  
+  --input-bg: #2a2a2a;
+  --input-border: #454545;
+  --input-text: #f0f0f0;
+  
+  --btn-primary-bg: #58af9b;
+  --btn-primary-text: #ffffff;
+  --btn-secondary-bg: #3a3a3a;
+  --btn-secondary-text: #e8e8e8;
+  
+  --accent: #58af9b;
+  --status-success: #66bb6a;
+  --status-warning: #ffa726;
+  --status-error: #ef5350;
+  --status-info: #42a5f5;
+}
+
+/* Apply transitions */
+* {
+  transition: var(--theme-transition);
+}
+
+/* Prevent transitions on page load */
+html.no-transitions * {
+  transition: none !important;
+}

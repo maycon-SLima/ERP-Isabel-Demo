@@ -1,0 +1,55 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+---
+
+<MainLayout title="Gestão de Ponto | RH e DP" currentPage="rh">
+	<section class="estoque-content">
+		<div class="estoque-header">
+			<div class="estoque-title">
+				<h2>Gestão de Ponto</h2>
+				<p>Acompanhe as marcações de ponto e jornadas dos colaboradores.</p>
+			</div>
+			<div class="estoque-actions" style="display: flex; gap: 12px;">
+                <a href="/rh" class="btn-filter" style="text-decoration: none; display: flex; align-items: center; justify-content: center;"><i class="fas fa-arrow-left"></i> Voltar</a>
+				<button class="btn-estoque-action"><i class="fas fa-download"></i> Exportar Relatório</button>
+			</div>
+		</div>
+
+		<div class="estoque-filters">
+			<div class="search-box">
+				<i class="fas fa-search"></i>
+				<input type="text" id="searchInput" placeholder="Buscar funcionário...">
+			</div>
+            <input type="date" id="dateFilter" class="form-input" style="max-width: 200px;" title="Data do Ponto">
+            <select id="statusFilter" class="form-input" style="max-width: 200px;">
+                <option value="todos">Todos os Status</option>
+                <option value="trabalhando">Trabalhando</option>
+                <option value="almoco">Em Almoço</option>
+                <option value="ausente">Ausente/Não iniciou</option>
+            </select>
+			<button class="btn-filter" id="clearFilters"><i class="fas fa-times"></i> Limpar</button>
+		</div>
+
+		<div class="estoque-table-container">
+			<table class="estoque-table">
+				<thead>
+					<tr>
+						<th>Funcionário</th>
+						<th>Departamento</th>
+						<th>Entrada</th>
+                        <th>Saída Almoço</th>
+                        <th>Retorno Almoço</th>
+						<th>Saída</th>
+                        <th>Status</th>
+						<th>Ações</th>
+					</tr>
+				</thead>
+				<tbody id="ponto-table-body">
+					<tr><td colspan="8" style="text-align: center;">Carregando dados de ponto...</td></tr>
+				</tbody>
+			</table>
+		</div>
+	</section>
+
+	<script type="module" src="/js/rh-ponto.js"></script>
+</MainLayout>

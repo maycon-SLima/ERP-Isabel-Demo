@@ -1,6 +1,22 @@
-import { $, data, element, notify } from './ui.js'
+import { read } from './loja.js'
 import { persist, punch, worked } from './loja.js'
 import { today, stages } from './jornada.js'
+
+const $ = id => document.getElementById(id)
+const notify = message => $('notice').textContent = message
+function element(tag, text, style = '') {
+  const node = document.createElement(tag)
+  node.textContent = text
+  node.className = style
+  return node
+}
+let data
+try {
+  data = read()
+} catch {
+  notify('Não foi possível ler o ponto. Confira o armazenamento ou restaure a demo no menu do perfil.')
+  $('register').hidden = true
+}
 
 const actions = ['Registrar entrada','Iniciar intervalo','Voltar do intervalo','Registrar saída','Dia concluído']
 const time = t => new Date(t).toLocaleTimeString('pt-BR')

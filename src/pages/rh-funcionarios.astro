@@ -1,0 +1,51 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+---
+
+<MainLayout title="Funcionários | RH e DP" currentPage="rh">
+	<section class="estoque-content">
+		<div class="estoque-header">
+			<div class="estoque-title">
+				<h2>Quadro de Funcionários</h2>
+				<p>Gerencie os colaboradores da empresa.</p>
+			</div>
+			<div class="estoque-actions" style="display: flex; gap: 12px;">
+                <a href="/rh" class="btn-filter" style="text-decoration: none; display: flex; align-items: center; justify-content: center;"><i class="fas fa-arrow-left"></i> Voltar</a>
+				<a href="/rh-funcionarios-cadastro" class="btn-estoque-action"><i class="fas fa-plus"></i> Novo Funcionário</a>
+			</div>
+		</div>
+
+		<div class="estoque-filters">
+			<div class="search-box">
+				<i class="fas fa-search"></i>
+				<input type="text" id="searchInput" placeholder="Buscar funcionário (nome, CPF, cargo)...">
+			</div>
+            <select id="statusFilter" class="form-input" style="max-width: 200px;">
+                <option value="todos">Todos os Status</option>
+                <option value="ativo" selected>Ativos</option>
+                <option value="inativo">Desligados/Inativos</option>
+            </select>
+			<button class="btn-filter" id="limparBusca"><i class="fas fa-times"></i> Limpar</button>
+		</div>
+
+		<div class="estoque-table-container">
+			<table class="estoque-table">
+				<thead>
+					<tr>
+						<th>Matrícula</th>
+						<th>Nome</th>
+						<th>Cargo</th>
+                        <th>Departamento</th>
+						<th>Status</th>
+						<th>Ações</th>
+					</tr>
+				</thead>
+				<tbody id="funcionarios-table-body">
+					<tr><td colspan="6" style="text-align: center;">Carregando funcionários...</td></tr>
+				</tbody>
+			</table>
+		</div>
+	</section>
+
+	<script type="module" src="/js/rh-funcionarios.js"></script>
+</MainLayout>

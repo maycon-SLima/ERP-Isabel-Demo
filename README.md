@@ -1,22 +1,22 @@
 # ERP Isabel · Varejo de moda
 
-Quais peças precisam de reposição antes de abrir a loja? Na Isabel, o painel leva direto aos produtos com poucas unidades. Ajuste uma quantidade, volte à visão geral e veja o efeito no catálogo.
+Como evoluiu a receita da loja? Quais vestidos precisam de reposição? O ERP Isabel reúne os indicadores do negócio, o catálogo de peças e a marcação de ponto em uma demonstração de varejo de moda.
 
-Esta demonstração de portfólio usa uma loja fictícia. Clique em **Abrir demonstração** para entrar como visitante, sem cadastro ou senha.
+Clique em **Abrir demonstração** para entrar como visitante, sem cadastro ou senha. A loja e os dados são fictícios.
 
-![Painel da Isabel com vendas diárias, 119 peças em estoque e três produtos para repor](docs/painel.png)
+![Dashboard com a barra lateral expandida, indicadores, gráficos e segmentação de clientes](docs/painel.png)
 
 ## Um passeio pela loja
 
-1. **Visão geral** reúne o faturamento, os pedidos de uma semana de exemplo e os saldos locais. Abra **Consultar valores por dia** para ler os números do gráfico.
-2. Em **Revisar estoque**, filtre por **Vestidos**. Edite o Vestido Aurora de 3 para 12 peças. O painel passa de 119 para 128 peças e a lista de reposição cai de três para dois produtos.
-3. Em **Novo produto**, experimente [cadastrar um vestido de linho](docs/cadastro.png). Use um código único, como `VE-101`, e informe o preço em reais. Recarregue a página para conferir o registro.
+1. No **Dashboard**, altere o período para comparar receita, despesas, impostos e saldo. Use as setas no alto do menu para recolher ou expandir a barra lateral.
+2. Em **Estoque**, clique em **Filtrar** e escolha **Vestidos** e **Baixo Estoque**. Edite o Vestido Aurora de 3 para 12 unidades. Depois, abra o histórico da peça para conferir a entrada de 9 unidades.
+3. Em **Novo Produto**, experimente [cadastrar um vestido de linho](docs/cadastro.png) com o código `VE-101`. Cada produto começa com estoque zero. Edite a ficha para informar a quantidade.
 
-![Estoque da loja com filtros por categoria e disponibilidade, preços, códigos e quantidades](docs/estoque.png)
+![Estoque da loja com códigos, fornecedores, quantidades, preços e ações por produto](docs/estoque.png)
 
 ## Do balcão ao celular
 
-Abra **Meu ponto** para registrar entrada, intervalo, retorno e saída. A simulação usa a hora do dispositivo e desconta o intervalo. Cada dia comporta uma jornada com quatro marcações. [Veja a jornada no computador](docs/ponto.png).
+Abra **Marcação de Ponto** para registrar entrada, intervalo, retorno e saída. A simulação usa a hora do dispositivo e desconta o intervalo. Cada dia comporta uma jornada com quatro marcações. [Veja a jornada no computador](docs/ponto.png).
 
 <p align="center">
   <img src="docs/entrada.png" width="31%" alt="Entrada da demonstração no celular">
@@ -24,7 +24,7 @@ Abra **Meu ponto** para registrar entrada, intervalo, retorno e saída. A simula
   <img src="docs/ponto-celular.png" width="31%" alt="Jornada em andamento após a primeira entrada, no tema escuro">
 </p>
 
-O botão **Sair** encerra a sessão na aba atual. O estoque e as marcações continuam no navegador. Para começar de novo, use a seta circular **Restaurar demo** e confirme em **Restaurar dados**. O tema escolhido é preservado.
+Clique no avatar e abra **Perfil** para testar a troca da foto com uma imagem fictícia. **Logout** encerra a sessão na aba atual. Para voltar ao catálogo inicial, limpar as marcações e recuperar o avatar padrão, escolha **Restaurar demo** no menu do perfil e confirme.
 
 ## Rodar localmente
 
@@ -44,12 +44,12 @@ Abra [a entrada da demo](http://127.0.0.1:4321/login/). Se o terminal indicar ou
 
 | Parte | Implementação |
 | --- | --- |
-| Interface | O Astro gera páginas estáticas com [layout compartilhado](src/layouts/MainLayout.astro), [CSS responsivo](public/css/loja.css) e ícones locais. |
-| Painel | O [gráfico em SVG](src/pages/dashboard.astro) e as consultas usam a mesma [semana fictícia](public/js/semana.js). |
-| Dados | O [modelo da loja](public/js/loja.js) valida preços em centavos, códigos, quantidades e jornadas. As alterações ficam em `localStorage` e o acesso de visitante usa `sessionStorage`. |
+| Interface | O Astro gera páginas estáticas com [layout compartilhado](src/layouts/MainLayout.astro), [CSS responsivo](public/css/ajustes.css) e ícones locais. |
+| Painel | Os [gráficos em Chart.js](public/js/dashboard.js) usam uma amostra mensal fixa, independente das alterações do estoque. |
+| Dados | O [catálogo](public/js/catalogo.js) registra movimentações e o [ponto](public/js/ponto.js) calcula a jornada. As alterações ficam em `localStorage` e o acesso de visitante usa `sessionStorage`. |
 | Testes | `node --test` verifica as regras locais. Com a prévia na porta 4321, Edge e Playwright para Python 1.66.1 instalados, rode `python tests/fluxo.py` para testar [o fluxo em duas larguras](tests/fluxo.py). |
 
-**Limites da demo.** As vendas da semana são fixas. Equipe, financeiro, logística e fornecedores exibem consultas ilustrativas. Áreas sem dados estão identificadas. Não há emissão de documentos, pagamentos, autenticação real ou sincronização com serviços externos. Use somente dados fictícios em um navegador de teste. Qualquer pessoa com acesso ao mesmo perfil do navegador pode consultar ou restaurar os registros locais.
+**Limites da demo.** Vendas, RH, financeiro, logística e fornecedores têm telas ilustrativas, com operações indisponíveis nesta versão. Não há emissão de documentos, pagamentos, autenticação real ou sincronização com serviços externos. Use somente dados fictícios em um navegador de teste. Qualquer pessoa com acesso ao mesmo perfil do navegador pode consultar ou restaurar os registros locais.
 
 ## Licença
 

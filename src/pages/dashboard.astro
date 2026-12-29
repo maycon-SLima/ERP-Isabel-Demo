@@ -1,46 +1,98 @@
 ---
-import Layout from '../layouts/MainLayout.astro'
-import Icon from '../components/Icon.astro'
-import {week, revenue, orders} from '../../public/js/semana.js'
-import {money} from '../../public/js/loja.js'
-const points = week.map(([,sales],i) => [i*100,200-sales/22])
-const line = 'M'+points.join(' L')
+import MainLayout from '../layouts/MainLayout.astro';
 ---
-<Layout section="dashboard" title="Visão geral" script="/js/dashboard.js">
-  <a slot="actions" class="button primary" href="/estoque-cadastro/"><Icon name="mais"/>Novo produto</a>
-  <div class="metrics">
-    {[
-      ['financeiro','Faturamento',money(revenue*100),'Semana de exemplo'],
-      ['vendas','Pedidos',orders,'De segunda a domingo'],
-      ['estoque','Peças em estoque','','No catálogo local'],
-      ['fornecedores','Reposição','','Até 5 peças por produto']
-    ].map(([icon,label,value,caption],i) =>
-      <article class="card"><span><Icon name={icon}/>{label}</span>
-        <strong id={'metric'+i}>{value}</strong><small>{caption}</small></article>)}
-  </div>
-  <div class="columns">
-    <section class="card">
-      <div class="line"><h2>Vendas da semana</h2><a href="/vendas/">Detalhes →</a></div>
-      <p>Faturamento diário em reais</p>
-      <div class="plot" aria-hidden="true">
-        {[4000,3000,2000,1000,0].map(n => <small>{n.toLocaleString('pt-BR')}</small>)}
-        <svg viewBox="0 0 600 200" preserveAspectRatio="none">
-          <defs><linearGradient id="tint" x2="0" y2="1">
-            <stop stop-color="currentColor" stop-opacity=".32"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/>
-          </linearGradient></defs>
-          <path d={line+' V200 H0 Z'} fill="url(#tint)"/>
-          <path d={line} fill="none" stroke="currentColor" stroke-width="3" vector-effect="non-scaling-stroke"/>
-        </svg>
-        {points.map(([x,y],i) => <b style={`left:${x/6}%;top:${y/2}%`} title={money(week[i][1]*100)}/>)}
-      </div>
-      <div class="axis">{week.map(([day]) => <small>{day}</small>)}</div>
-      <details><summary>Consultar valores por dia</summary>
-        {week.map(([day,value]) => <div class="row">{day}<strong>{money(value*100)}</strong></div>)}
-      </details>
-    </section>
-    <section class="card"><h2>Reposição prioritária</h2><p>Produtos com menor saldo</p>
-      <div id="low"></div><a class="button wide" href="/estoque/?baixo">Revisar estoque <Icon name="seta"/></a>
-    </section>
-  </div>
-  <div class="card line quick"><span><Icon name="ponto"/><strong id="shift"></strong></span><a href="/ponto/">Meu ponto →</a></div>
-</Layout>
+
+<MainLayout title="Dashboard" currentPage="dashboard">
+	<!-- dashboard content -->
+	<section class="dashboard-content">
+		<div class="dashboard-header">
+			<div class="dashboard-title">
+				<span class="user-avatar big">...</span>
+				<div>
+					<h2><span id="greetingTime">Carregando</span>, <span id="userGreeting"></span></h2>
+					<p>Demonstração local com valores fictícios</p>
+				</div>
+			</div>
+			<select class="btn-period" id="period" aria-label="Selecionar período">
+                <option value="7">Set/25 a Mar/26</option>
+                <option value="3">Últimos 3 meses da amostra</option>
+                <option value="1">Março de 2026</option>
+            </select>
+		</div>
+
+		<!-- cards -->
+		<div class="dashboard-cards">
+			<div class="card card-balance">
+				<div class="card-label">Saldo Total da Sua Empresa</div>
+				<div class="card-value">R$ 0,00 <span class="card-up">↑ 0%</span></div>
+			</div>
+			<div class="card card-income">
+				<div class="card-label">Receita Total</div>
+				<div class="card-value">R$ 0,00</div>
+			</div>
+			<div class="card card-expense">
+				<div class="card-label">Despesa Total</div>
+				<div class="card-value">R$ 0,00</div>
+			</div>
+			<div class="card card-tax">
+				<div class="card-label">Impostos Totais</div>
+				<div class="card-value">R$ 0,00</div>
+			</div>
+		</div>
+
+		<!-- graficos e segmentacao -->
+		<div class="dashboard-graphs">
+			<div class="graph-card">
+				<div class="graph-header">
+					<span>Receita Mensal</span>
+					<span class="graph-rate">Taxa 0% <span class="graph-down">↓ 0%</span></span>
+				</div>
+				<div class="graph-value">Receita Total R$ 0,00 <span class="graph-up">↑ 0%</span></div>
+				<div style="position: relative; height: 180px; width: 100%; margin-top: auto;">
+					<canvas id="revenueChart"></canvas>
+				</div>
+			</div>
+			<div class="graph-card">
+				<div class="graph-header">
+					<span>Segmentação de Clientes</span>
+				</div>
+				<div class="graph-segment-total">Total <span class="segment-number">0</span></div>
+				<ul class="segment-list">
+					<li><span class="segment-color small-business"></span> Clientes Recorrentes <span class="segment-value">0</span></li>
+					<li><span class="segment-color enterprise"></span> Clientes VIP <span class="segment-value">0</span></li>
+					<li><span class="segment-color individuals"></span> Novos Clientes <span class="segment-value">0</span></li>
+				</ul>
+				<button class="btn-segment-details">Mais detalhes</button>
+			</div>
+		</div>
+
+		<!-- segunda linha de graficos -->
+		<div class="dashboard-graphs" style="margin-top: 18px;">
+			<div class="graph-card">
+				<div class="graph-header">
+					<span>Evolução do Saldo Total</span>
+					<span class="graph-rate">Taxa 0% <span class="graph-up">↑ 0%</span></span>
+				</div>
+				<div class="graph-value">Saldo Atual R$ 0,00</div>
+				<div style="position: relative; height: 180px; width: 100%; margin-top: auto;">
+					<canvas id="balanceChart"></canvas>
+				</div>
+			</div>
+			<div class="graph-card">
+				<div class="graph-header">
+					<span>Composição das Despesas</span>
+					<span class="graph-rate">R$ 0,00</span>
+				</div>
+				<div style="position: relative; height: 200px; width: 100%; display: flex; justify-content: center; align-items: center;">
+					<canvas id="expensesChart"></canvas>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<script>
+        import Chart from 'chart.js/auto'
+        import { initializeDashboard } from '../../public/js/dashboard.js'
+        initializeDashboard(Chart)
+    </script>
+</MainLayout>
